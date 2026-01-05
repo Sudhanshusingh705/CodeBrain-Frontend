@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+/* Ensure smooth transitions for dark mode */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Add these to your CSS file */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 640px) {
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Add a fallback for broken images */
+img {
+  object-fit: cover;
+}
+
+img[src=""],
+img:not([src]) {
+  opacity: 0;
+}
+
+img:before {
+  content: " ";
+  display: block;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: #f3f4f6;
+  border: 1px dashed #d1d5db;
+  border-radius: 0.5rem;
+}
+
+img:after {
+  content: "Image not available";
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delay { animation: float 6s ease-in-out infinite 1s; }
+.animate-float-delay-2 { animation: float 6s ease-in-out infinite 2s; }
+
+/* Improve mobile video responsiveness */
+iframe {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* Better touch targets for mobile */
+@media (max-width: 768px) {
+  .lecture-item {
+    min-height: 60px;
+    padding: 12px 16px;
+  }
+
+  /* Improve tab navigation for mobile */
+  .tab-scroll-container {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tab-scroll-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Prevent horizontal scrolling */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+
+
+
+
+/* Global Dark Mode Styles - Add these to your main CSS file (index.css or App.css) */
+
+/* Base styles for smooth transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Light mode (default) */
+body {
+  background-color: #ffffff;
+  color: #1f2937;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode styles */
+body.dark-mode {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* Dark mode for main content areas */
+body.dark-mode .main-content,
+body.dark-mode .content-wrapper {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* Dark mode for cards and containers - FIXED: Exclude hero sections */
+body.dark-mode .card {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+
+
+/* Only apply dark backgrounds to sections that are NOT hero sections */
+body.dark-mode .section:not(.hero-section):not(.course-hero) {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+/* Dark mode for inputs and form elements */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+}
+
+/* Dark mode for modals */
+body.dark-mode .modal,
+body.dark-mode .modal-content {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark-mode .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+/* Dark mode for buttons */
+body.dark-mode .btn-secondary {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+body.dark-mode .btn-secondary:hover {
+  background-color: #4b5563;
+}
+
+/* Dark mode for borders */
+body.dark-mode hr,
+body.dark-mode .border {
+  border-color: #374151;
+}
+
+/* Dark mode for text elements */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+  color: #f9fafb;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode div {
+  color: #e5e7eb;
+}
+
+/* Dark mode for links */
+body.dark-mode a:not(.nav-link) {
+  color: #60a5fa;
+}
+
+body.dark-mode a:not(.nav-link):hover {
+  color: #93c5fd;
+}
+
+/* Dark mode for shadows */
+body.dark-mode .shadow,
+body.dark-mode .shadow-sm,
+body.dark-mode .shadow-md,
+body.dark-mode .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark mode for dropdown menus */
+body.dark-mode .dropdown,
+body.dark-mode .dropdown-menu {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+body.dark-mode .dropdown-item:hover {
+  background-color: #374151;
+}
+
+/* Dark mode for tables */
+body.dark-mode table {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark-mode th,
+body.dark-mode td {
+  border-color: #374151;
+}
+
+body.dark-mode tbody tr:nth-child(even) {
+  background-color: #374151;
+}
+
+/* Dark mode for code blocks */
+body.dark-mode pre,
+body.dark-mode code {
+  background-color: #374151;
+  color: #f9fafb;
+  border-color: #4b5563;
+}
+
+/* Animation classes for smooth transitions */
+.theme-transition {
+  transition: all 0.3s ease;
+}
+
+/* Scrollbar dark mode */
+body.dark-mode::-webkit-scrollbar {
+  width: 12px;
+}
+
+body.dark-mode::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+body.dark-mode::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 6px;
+}
+
+body.dark-mode::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* ===== HERO SECTION DARK MODE FIXES ===== */
+
+/* Override global dark mode styles for hero sections with background images */
+.hero-section,
+.course-hero {
+  position: relative;
+}
+
+/* Ensure hero section containers don't get dark backgrounds - STRENGTHENED */
+body.dark-mode .hero-section,
+body.dark-mode .course-hero,
+body.dark-mode .hero-section .container,
+body.dark-mode .course-hero .container,
+body.dark-mode .hero-section .section,
+body.dark-mode .course-hero .section {
+  background-color: transparent !important;
+}
+
+/* ADDITIONAL: Prevent any section with background image from getting dark overlay */
+body.dark-mode section[style*="background-image"],
+body.dark-mode section[style*="background-image"] .container,
+body.dark-mode section[style*="background-image"] .section {
+  background-color: transparent !important;
+}
+
+/* Make sure text remains visible in both light and dark modes */
+.hero-section h1,
+.course-hero h1,
+.hero-section p,
+.course-hero p {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .hero-section h1,
+body.dark-mode .course-hero h1,
+body.dark-mode .hero-section p,
+body.dark-mode .course-hero p {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Specific overrides for the course page hero section */
+body.dark-mode .course-hero-overlay {
+  background: linear-gradient(to right, rgba(30, 58, 138, 0.3), rgba(67, 56, 202, 0.3)) !important;
+}
+
+/* Ensure search input works well in both modes */
+.hero-section input,
+.course-hero input {
+  backdrop-filter: blur(10px);
+}
+
+body.dark-mode .hero-section input,
+body.dark-mode .course-hero input {
+  background-color: rgba(55, 65, 81, 0.9) !important;
+  color: #f9fafb !important;
+}
+
+body.dark-mode .hero-section input::placeholder,
+body.dark-mode .course-hero input::placeholder {
+  color: #9ca3af !important;
+}
+
+/* css for blog article

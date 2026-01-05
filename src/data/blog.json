@@ -1,0 +1,31 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "What Are the Steps to Create a Virtual Environment in Python? A Comprehensive Guide",
+      "subtitle": "Learn how to isolate Python project dependencies and manage packages effectively",
+      "author": "Sudhanshu Mishra",
+      "authorInitials": "SM",
+      "authorBio": "Python Developer & Technical Writer",
+      "publishDate": "Oct 25, 2024",
+      "readTime": "3 min",
+      "category": "python",
+      "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=250&fit=crop&auto=format",
+      "tags": ["Python", "Virtual Environment", "Development", "Dependencies", "Programming"],
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "In Python development, virtual environments are essential for managing project dependencies and isolating package installations..."
+        }
+      ],
+      "keyTakeaways": [
+        "Virtual environments provide isolation between Python projects with different dependencies",
+        "The process for creating virtual environments differs slightly between Linux and Windows"
+      ]
+    }
+  ],
+  "categories": [
+    { "id": "all", "name": "All", "icon": "◆" },
+    { "id": "python", "name": "Python", "icon": "🐍" }
+  ]
+}
